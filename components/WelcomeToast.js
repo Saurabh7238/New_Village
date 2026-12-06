@@ -9,6 +9,7 @@ import { useLanguage } from "@/app/language-provider";
 export default function WelcomeToast() {
   const [showToast, setShowToast] = useState(false);
   const [message, setMessage] = useState("");
+  const [toastDuration, setToastDuration] = useState(3000);
   const { data: session, status } = useSession();
   const { villageName, villageNameHindi } = useSiteSettings();
   const { language } = useLanguage();
@@ -28,24 +29,22 @@ export default function WelcomeToast() {
       setMessage(language === "hi"
         ? `${localizedVillageName} पोर्टल में आपका स्वागत है, ${displayName || "नमस्कार"}!`
         : `Welcome to ${localizedVillageName} Portal, ${displayName || "there"}!`);
+      setToastDuration(5000);
       setShowToast(true);
       params.delete("welcome");
       const newSearch = params.toString();
       const newUrl = `${window.location.pathname}${newSearch ? `?${newSearch}` : ""}${window.location.hash || ""}`;
       window.history.replaceState({}, "", newUrl);
-      const timeout = window.setTimeout(() => setShowToast(false), 5000);
-      return () => window.clearTimeout(timeout);
     }
 
     if (isLogout) {
       setMessage(language === "hi" ? "आप सफलतापूर्वक लॉग आउट हो गए हैं।" : "You have successfully logged out.");
+      setToastDuration(3000);
       setShowToast(true);
       params.delete("logout");
       const newSearch = params.toString();
       const newUrl = `${window.location.pathname}${newSearch ? `?${newSearch}` : ""}${window.location.hash || ""}`;
       window.history.replaceState({}, "", newUrl);
-      const timeout = window.setTimeout(() => setShowToast(false), 3000);
-      return () => window.clearTimeout(timeout);
     }
 
     if (isWelcome && status === "unauthenticated") {
@@ -56,6 +55,12 @@ export default function WelcomeToast() {
     }
     return undefined;
   }, [displayName, language, status, localizedVillageName]);
+
+  useEffect(() => {
+    if (!showToast) return undefined;
+    const timeout = window.setTimeout(() => setShowToast(false), toastDuration);
+    return () => window.clearTimeout(timeout);
+  }, [showToast, toastDuration]);
 
   return (
     <AnimatePresence>
