@@ -25,6 +25,7 @@ function LoginPage() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(null);
   const [loading, setLoading] = useState(false);
   const [otpPending, setOtpPending] = useState(false);
   const [otp, setOtp] = useState("");
@@ -53,6 +54,7 @@ function LoginPage() {
     }
     setLoading(true);
     setError(null);
+    setSuccess(null);
     try {
       const response = await fetch("/api/auth/login-otp", {
         method: "POST",
@@ -66,6 +68,7 @@ function LoginPage() {
       }
       setOtpEmail(data.email || "");
       setOtpPending(true);
+      setSuccess(data.message || `A sign-in code was sent to ${data.email || identifier}.`);
     } catch (err) {
       console.error("Sign-in OTP request failed:", err);
       setError("Unable to start sign-in. Please try again.");
@@ -86,6 +89,7 @@ function LoginPage() {
       return;
     }
 
+    setSuccess(null);
     setLoading(true);
     try {
       const result = await signIn("credentials", {
@@ -174,6 +178,11 @@ function LoginPage() {
               </label>
             </div>
           )}
+          {success && (
+            <p role="status" className="rounded-md border border-green-200 bg-green-50 px-3 py-2 text-center text-sm text-green-700">
+              {success}
+            </p>
+          )}
           {error && (
             <div role="alert" className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-center text-sm text-red-700">
               {error}
@@ -191,7 +200,7 @@ function LoginPage() {
               <button type="button" onClick={startOtpLogin} disabled={loading} className="font-semibold text-teal-700 hover:underline disabled:opacity-60 dark:text-teal-300">
                 Send a new code
               </button>
-              <button type="button" onClick={() => { setOtpPending(false); setOtp(""); setError(null); }} disabled={loading} className="font-semibold text-slate-600 hover:underline disabled:opacity-60 dark:text-slate-300">
+              <button type="button" onClick={() => { setOtpPending(false); setOtp(""); setError(null); setSuccess(null); }} disabled={loading} className="font-semibold text-slate-600 hover:underline disabled:opacity-60 dark:text-slate-300">
                 Use a different account
               </button>
             </div>
