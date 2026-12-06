@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import mongoose from "mongoose";
+import dbConnect from "@/lib/dbConnect";
 
 export async function GET(request) {
   if (process.env.NODE_ENV !== "development") {
@@ -26,10 +27,7 @@ export async function GET(request) {
       });
     }
 
-    // Try to connect if not already connected
-    if (mongoose.connection.readyState === 0) {
-      await mongoose.connect(process.env.MONGODB_URI);
-    }
+    await dbConnect();
 
     // Try a simple query
     const collections = await mongoose.connection.db.listCollections().toArray();
