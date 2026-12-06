@@ -7,7 +7,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { useSession } from "next-auth/react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { ArrowDown, ArrowRight, BellRing, BadgeCheck, CalendarDays, ChevronLeft, ChevronRight, Download, Droplets, FileText, HelpCircle, Hospital, Landmark, MessageCircle, Route, School, ShieldCheck, Sparkles, X } from "lucide-react";
+import { ArrowDown, ArrowRight, BellRing, BadgeCheck, CalendarDays, ChevronLeft, ChevronRight, Download, Droplets, FileText, HelpCircle, Hospital, Landmark, Mail, Route, School, ShieldCheck, Sparkles, X } from "lucide-react";
 import LoginRequiredModal from "@/components/LoginRequiredModal";
 import DottedSpinner from "@/components/DottedSpinner";
 import { useLanguage } from "@/app/language-provider";
@@ -305,12 +305,10 @@ export default function HomePage() {
       slogan: "Panchayat Vikas, Sarvajan Sukhaya 🌞 | Efficient Governance for Every Citizen",
       footer: "© 2026 Gram Panchayat Chiutahara | Powered by Local Governance",
       fab: "📞",
-      whatsappLink:
-        "https://wa.me/qr/D5EKI63JQJHLC1?text=Hello%20Gram%20Panchayat%20Team%2C%20I%20have%20a%20query.",
       contactTitle: `Contact Gram Panchayat ${villageName}`,
-      contactMessage: "Send us a message or reach out via WhatsApp.",
+      contactMessage: "Send us an email or submit a service request.",
       close: "Close",
-      whatsapp: "Open WhatsApp",
+      email: "Email us",
       call: "Call Now",
       visitors: "Total Visitors",
       bannerMessage: "📢 Special Gram Sabha will be held on September 25 at Panchayat Bhavan.",
@@ -356,12 +354,10 @@ export default function HomePage() {
       slogan: "पंचायत विकास, सर्वजन सुखाय 🌞 | Efficient Governance For Every Citizen",
       footer: "© 2026 ग्राम पंचायत | स्थानीय शासन द्वारा संचालित",
       fab: "📞",
-      whatsappLink:
-        "https://wa.me/qr/D5EKI63JQJHLC1?text=नमस्ते%20ग्राम%20पंचायत%20टीम%2C%20मुझे%20एक%20सवाल%20है।",
       contactTitle: "संपर्क करें",
-      contactMessage: "हमें संदेश भेजें या WhatsApp से जुड़ें।",
+      contactMessage: "हमें ईमेल भेजें या सेवा अनुरोध दर्ज करें।",
       close: "बंद करें",
-      whatsapp: "WhatsApp खोलें",
+      email: "ईमेल भेजें",
       call: "कॉल करें",
       visitors: "कुल विज़िटर",
       bannerMessage: "📢 पंचायत भवन में 25 सितंबर को विशेष ग्रामसभा आयोजित की जाएगी।",
@@ -1167,11 +1163,11 @@ export default function HomePage() {
           />
           <div className="grid gap-3 border-t border-slate-200 bg-slate-50 p-4 dark:border-slate-700 dark:bg-slate-800 sm:grid-cols-[1fr_auto_auto] sm:items-center sm:px-6">
             <div>
-              <h3 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><MessageCircle className="h-4 w-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />{t.contactTitle}</h3>
+              <h3 className="flex items-center gap-2 font-bold text-slate-900 dark:text-white"><Mail className="h-4 w-4 text-teal-700 dark:text-teal-300" aria-hidden="true" />{t.contactTitle}</h3>
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">{t.contactMessage}</p>
             </div>
-            <a href={t.whatsappLink} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-emerald-700 px-4 py-2 text-sm font-bold text-white hover:bg-emerald-800 focus-visible:ring-2 focus-visible:ring-emerald-500">
-              <MessageCircle className="h-4 w-4" aria-hidden="true" />{t.whatsapp}
+            <a href="mailto:info@grampanchatchiutahara.online" className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-teal-700 px-4 py-2 text-sm font-bold text-white hover:bg-teal-800 focus-visible:ring-2 focus-visible:ring-teal-500">
+              <Mail className="h-4 w-4" aria-hidden="true" />{t.email}
             </a>
             <Link href="/grievance" onClick={(event) => { if (authStatus !== "authenticated") { event.preventDefault(); setShowLoginWarning(true); } }} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-bold text-slate-800 hover:border-teal-500 hover:text-teal-800 dark:border-slate-600 dark:bg-slate-900 dark:text-slate-100 dark:hover:text-teal-300">
               {t.raiseRequest} <ArrowRight className="h-4 w-4" aria-hidden="true" />
